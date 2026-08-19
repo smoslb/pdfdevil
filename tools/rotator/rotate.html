@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Page Rotator - Fast & Secure Online Tool</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- pdf-lib for client-side PDF manipulation -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <!-- PDF.js to render PDF page previews -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <i data-lucide="rotate-cw"></i>
+            <span>PDFRotator</span>
+        </div>
+        <button class="btn btn-secondary" onclick="resetApp()" id="newFileBtn" style="display:none;">
+            <i data-lucide="upload"></i> Upload Another
+        </button>
+    </header>
+
+    <main>
+        <!-- Hero & Upload Step -->
+        <section id="upload-section">
+            <div class="hero">
+                <h1>Rotate PDF Pages Online</h1>
+                <p>Easily rotate individual pages or all pages of your PDF permanently and securely in your browser.</p>
+            </div>
+
+            <div class="upload-container" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                <i data-lucide="file-up" class="upload-icon"></i>
+                <h3>Drag & Drop your PDF here</h3>
+                <p>or click to browse from your device (Max 50MB)</p>
+                <button class="btn">
+                    <i data-lucide="folder-open"></i> Select PDF File
+                </button>
+                <input type="file" id="fileInput" accept="application/pdf" style="display: none;">
+            </div>
+        </section>
+
+        <!-- Workspace Step -->
+        <section id="workspace">
+            <div class="workspace-header">
+                <div class="file-info">
+                    <i data-lucide="file-text" style="color: var(--primary);"></i>
+                    <span id="fileNameDisplay">document.pdf</span>
+                    <span style="color: var(--text-muted); font-weight: normal; font-size: 0.85rem;"
+                        id="fileSizeDisplay"></span>
+                </div>
+                <div class="global-actions">
+                    <button class="btn btn-secondary" onclick="rotateAll(90)">
+                        <i data-lucide="rotate-cw"></i> Rotate All 90°
+                    </button>
+                    <button class="btn" onclick="downloadPdf()">
+                        <i data-lucide="download"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="pages-grid" id="pagesGrid">
+                <!-- Pages populated dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <p id="loaderText" style="font-weight: 500; color: var(--text-main);">Processing PDF...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

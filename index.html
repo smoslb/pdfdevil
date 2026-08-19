@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Toolkit - Free Online PDF Tools</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script defer src="/_vercel/insights/script.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo" onclick="switchView('home-view')">
+            <i class="fa-solid fa-layer-group"></i> PDF_Devil
+        </div>
+        <nav class="nav-links">
+            <a id="nav-split" href="contact.html">Contact Us</a>
+            <a id="nav-split" href="privacy_policy.html">Privacy Policy</a>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- HOME VIEW: Tools Directory Dashboard -->
+        <section id="home-view" class="view-section active">
+            <div class="hero">
+                <h1>Every tool you need to work with PDFs</h1>
+                <p>Every tool is 100% free and easy to use. Merge, split, rotate, watermark, and compress PDFs in
+                    seconds.</p>
+            </div>
+
+            <div class="tools-grid">
+                <!-- Merge Tool Card -->
+                <a href="./tools/merger/merge.html">
+                    <div class="tool-card" onclick="switchView('merge-view')">
+                        <div class="tool-icon"><i class="fa-solid fa-object-ungroup"></i></div>
+                        <div class="tool-title">Merge PDF</div>
+                        <div class="tool-desc">Combine multiple PDF files into one unified document in your preferred
+                            order.
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Split Tool Card -->
+                <a href="./tools/splitter/split.html">
+                    <div class="tool-card" onclick="switchView('split-view')">
+                        <div class="tool-icon"><i class="fa-solid fa-scissors"></i></div>
+                        <div class="tool-title">Split PDF</div>
+                        <div class="tool-desc">Separate one page or a whole set for easy conversion into independent
+                            files.
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Rotate Tool Card -->
+                <a href="./tools/rotator/rotate.html">
+                    <div class="tool-card" onclick="switchView('rotate-view')">
+                        <div class="tool-icon"><i class="fa-solid fa-rotate"></i></div>
+                        <div class="tool-title">Rotate PDF</div>
+                        <div class="tool-desc">Rotate your PDFs the way you need them. Rotate multiple pages at once.
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Reorder Tool Card -->
+                <a href="./tools/reorder/reorder.html">
+                    <div class="tool-card" onclick="switchView('rotate-view')">
+                        <div class="tool-icon"><i class="fa-solid fa-rotate"></i></div>
+                        <div class="tool-title">Reorder PDF</div>
+                        <div class="tool-desc">Reorder your PDFs the way you need them. Rotate multiple pages at once.
+                        </div>
+                    </div>
+                </a>
+
+
+
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        &copy; 2026 PDFToolkit. All rights reserved.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

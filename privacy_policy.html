@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - PDFRotator</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+
+        /* Header Navigation */
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Main Section */
+        main {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .policy-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 3rem 2.5rem;
+        }
+
+        .policy-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .policy-header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .policy-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Content Styles */
+        .policy-section {
+            margin-bottom: 2rem;
+        }
+
+        .policy-section h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .policy-section p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .policy-section ul {
+            margin: 0.75rem 0 1rem 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .policy-section li {
+            margin-bottom: 0.4rem;
+        }
+
+        .highlight-box {
+            background: #eef2ff;
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.25rem 0;
+        }
+
+        .highlight-box p {
+            color: #312e81;
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        /* Footer Note */
+        .policy-footer-note {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .policy-container {
+                padding: 1.5rem 1rem;
+            }
+
+            .policy-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <i data-lucide="rotate-cw"></i>
+            <span>PDFRotator</span>
+        </a>
+        <a href="index.html" class="nav-link">
+            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Back to Tool
+        </a>
+    </header>
+
+    <main>
+        <div class="policy-container">
+            <div class="policy-header">
+                <h1>Privacy Policy</h1>
+                <p>Last updated: August 17, 2026</p>
+            </div>
+
+            <div class="policy-section">
+                <h2><i data-lucide="shield" style="width: 20px; height: 20px; color: var(--primary);"></i> Our
+                    Commitment to Your Privacy</h2>
+                <p>At PDFRotator, we respect your privacy and are strongly committed to protecting your personal data
+                    and sensitive documents. Because our tool operates directly inside your web browser, we have
+                    designed our platform with privacy as our core foundation.</p>
+
+                <div class="highlight-box">
+                    <p>🔒 <strong>Zero Server Uploads:</strong> Your PDF files never leave your device. All file
+                        parsing, page rotation, and document rendering happen entirely client-side using browser memory.
+                    </p>
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h2><i data-lucide="file-check" style="width: 20px; height: 20px; color: var(--primary);"></i>
+                    Information We Do Not Collect</h2>
+                <p>Because your files are processed locally on your machine:</p>
+                <ul>
+                    <li>We <strong>do not</strong> upload, store, or view your PDF files on any remote server.</li>
+                    <li>We <strong>do not</strong> keep copies of your edited or original documents after you close or
+                        refresh your browser tab.</li>
+                    <li>We require no registration or login, meaning we do not collect names, passwords, or personal
+                        account details to use the editor.</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2><i data-lucide="bar-chart-2" style="width: 20px; height: 20px; color: var(--primary);"></i> Usage
+                    Data & Analytics</h2>
+                <p>To help us improve website performance and fix bugs, we may collect standard anonymous analytics
+                    data, including:</p>
+                <ul>
+                    <li>Browser type and version</li>
+                    <li>Device category (desktop, tablet, mobile)</li>
+                    <li>General interaction metrics (e.g., page load times, error reporting)</li>
+                </ul>
+                <p>This information is completely anonymous and cannot be tied back to any individual user or document
+                    contents.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2><i data-lucide="cookie" style="width: 20px; height: 20px; color: var(--primary);"></i> Cookies</h2>
+                <p>We do not use tracking or advertising cookies. Any local storage elements used are purely functional
+                    to ensure the smooth operation of the user interface.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2><i data-lucide="mail" style="width: 20px; height: 20px; color: var(--primary);"></i> Contact Us</h2>
+                <p>If you have any questions, concerns, or suggestions regarding this Privacy Policy or how our tool
+                    operates, please feel free to reach out via our <a href="contact.html"
+                        style="color: var(--primary); text-decoration: none; font-weight: 600;">Contact Us</a> page.</p>
+            </div>
+
+            <div class="policy-footer-note">
+                <p>&copy; 2026 PDFRotator. All rights reserved. Secure browser-based document processing.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

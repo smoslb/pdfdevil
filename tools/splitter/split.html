@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitPulse - Fast & Secure Online PDF Splitter</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- pdf-lib for client-side PDF splitting -->
+    <script src="https://unpkg.com/pdf-lib@1.4.0/dist/pdf-lib.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-scissors"></i> SplitPulse
+        </a>
+        <span class="nav-badge"><i class="fa-solid fa-shield-halved"></i> 100% Secure & Client-Side</span>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="hero-section">
+            <h1>Split PDF Files Online</h1>
+            <p>Extract specific pages or break down your documents into multiple parts safely and instantly.</p>
+        </div>
+
+        <!-- Dropzone Area -->
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+            <div class="dropzone-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <h3>Drag & Drop a PDF file here</h3>
+            <p>or click to browse from your device</p>
+            <button class="btn" type="button"><i class="fa-solid fa-plus"></i> Select PDF File</button>
+            <input type="file" id="fileInput" accept="application/pdf">
+        </div>
+
+        <!-- Workspace Workspace -->
+        <div class="workspace-card" id="workspaceCard">
+            <div class="workspace-header">
+                <div class="file-meta">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <div>
+                        <h4 id="fileName">document.pdf</h4>
+                        <span id="filePageInfo">0 pages • 0 MB</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"
+                    onclick="resetWorkspace()">Choose Another</button>
+            </div>
+
+            <div class="workspace-body">
+                <div class="split-options">
+                    <div class="option-card active" id="optRange" onclick="setSplitMode('range')">
+                        <h5><i class="fa-solid fa-arrows-split-up-and-left"></i> Extract Range</h5>
+                        <p>Extract a specific set of pages (e.g., 1-5, 8, 11-15)</p>
+                    </div>
+                    <div class="option-card" id="optEvery" onclick="setSplitMode('every')">
+                        <h5><i class="fa-solid fa-copy"></i> Split All Pages</h5>
+                        <p>Save every individual page as a separate PDF file</p>
+                    </div>
+                </div>
+
+                <!-- Mode Config Container -->
+                <div class="input-group" id="rangeConfigGroup">
+                    <label for="pageRangeInput">Page Range / Numbers</label>
+                    <input type="text" id="pageRangeInput" placeholder="e.g. 1-3, 5, 7-10">
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Enter page numbers or ranges separated
+                        by commas.</span>
+                </div>
+            </div>
+
+            <div class="workspace-footer">
+                <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">
+                    <i class="fa-solid fa-rotate"></i> Change File
+                </button>
+                <button class="btn" id="splitBtn" onclick="splitPDF()">
+                    <i class="fa-solid fa-file-arrow-down"></i> Split PDF Now
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Processing Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <h3 id="loadingText">Processing PDF...</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Please wait while we split your file.
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SplitPulse. All files are processed locally within your browser for absolute privacy.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>

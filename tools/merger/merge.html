@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MergePulse - Fast & Secure Online PDF Merger</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- pdf-lib for client-side PDF merging -->
+    <script src="https://unpkg.com/pdf-lib@1.4.0/dist/pdf-lib.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-layer-group"></i> MergePulse
+        </a>
+        <span class="nav-badge"><i class="fa-solid fa-shield-halved"></i> 100% Secure & Client-Side</span>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="hero-section">
+            <h1>Merge PDF Files Online</h1>
+            <p>Combine multiple PDF documents into a single professional file quickly, securely, and without uploads.</p>
+        </div>
+
+        <!-- Dropzone Area -->
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+            <div class="dropzone-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <h3>Drag & Drop your PDF files here</h3>
+            <p>or click to browse from your device</p>
+            <button class="btn" type="button"><i class="fa-solid fa-plus"></i> Select PDF Files</button>
+            <input type="file" id="fileInput" accept="application/pdf" multiple>
+        </div>
+
+        <!-- File List Wrapper -->
+        <div class="file-container" id="fileContainer">
+            <div class="file-header">
+                <h3>Selected Files (<span id="fileCount">0</span>)</h3>
+                <button class="action-btn delete" onclick="clearAllFiles()" title="Clear All"><i class="fa-solid fa-trash-can"></i> Remove All</button>
+            </div>
+            <ul class="file-list" id="fileList">
+                <!-- Dynamic files populated here -->
+            </ul>
+            <div class="file-footer">
+                <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">
+                    <i class="fa-solid fa-plus"></i> Add More Files
+                </button>
+                <button class="btn" id="mergeBtn" onclick="mergePDFs()">
+                    <i class="fa-solid fa-file-arrow-down"></i> Merge PDFs Now
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Processing Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <h3 id="loadingText">Merging your PDFs securely...</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">This may take a few seconds depending on file sizes.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MergePulse. All files are processed locally within your browser for absolute privacy.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
